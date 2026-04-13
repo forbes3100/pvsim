@@ -470,8 +470,8 @@
 					"$(inherited)",
 				);
 				GCC_SHORT_ENUMS = YES;
-				HEADER_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/include/python3.12";
-				LIBRARY_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/lib";
+				HEADER_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.10_1/Frameworks/Python.framework/Versions/3.12/include/python3.12";
+				LIBRARY_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.10_1/Frameworks/Python.framework/Versions/3.12/lib";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				OTHER_LDFLAGS = "-lpython3.12";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -491,8 +491,8 @@
 					"$(inherited)",
 				);
 				GCC_SHORT_ENUMS = YES;
-				HEADER_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/include/python3.12";
-				LIBRARY_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/lib";
+				HEADER_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.10_1/Frameworks/Python.framework/Versions/3.12/include/python3.12";
+				LIBRARY_SEARCH_PATHS = "/opt/homebrew/Cellar/python@3.12/3.12.10_1/Frameworks/Python.framework/Versions/3.12/lib";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				OTHER_LDFLAGS = "-lpython3.12";
 				PRODUCT_NAME = "$(TARGET_NAME)";
