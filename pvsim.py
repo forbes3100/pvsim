@@ -6,6 +6,7 @@ __copyright__ = "Copyright 2012, Scott Forbes"
 __license__ = "GPL"
 __version__ = "6.3.0"
 
+import ast
 import sys, os, time, re, string, traceback, threading, cProfile, shutil
 import wx
 import wx.lib.dialogs as dialogs
@@ -237,7 +238,7 @@ class Prefs(object):
         """Set a value as a named attribute."""
         ##print(f"Prefs _set_attr({name=}, {value=})")
         try:
-            value = eval(value)
+            value = ast.literal_eval(value)
         except:
             pass
         setattr(self, name, value)
@@ -249,7 +250,7 @@ class Prefs(object):
         value = getattr(self, name)
         if type(value) != type(default_value) and isinstance(value, str):
             try:
-                value = eval(value)
+                value = ast.literal_eval(value)
             except:
                 pass
         return value
