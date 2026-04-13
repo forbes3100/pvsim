@@ -352,14 +352,16 @@ int main(int argc, char* argv[])
         {
             if (haveFile)
                 usage();
-            strcpy(gProjFullPathName, arg);
+            strncpy(gProjFullPathName, arg, max_nameLen - 1);
+            gProjFullPathName[max_nameLen - 1] = 0;
             char* p;
             char* start = gProjFullPathName;
             for (p = gProjFullPathName; *p; p++)
                 if (*p == '/')
                     start = p + 1;
             char* p2 = gProjName;
-            for (p = start; *p && *p != '.'; p++)
+            for (p = start; *p && *p != '.' &&
+                 p2 < gProjName + max_nameLen - 1; p++)
                 *p2++ = *p;
             *p2 = 0;
             haveFile = TRUE;

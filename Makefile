@@ -24,7 +24,11 @@ VERS = $(patsubst "%";,%,$(VERS1))
 # Extract system information
 OS_NAME1 = $(shell uname -s | tr '[:upper:]' '[:lower:]')
 OS_NAME = $(patsubst darwin,macosx,$(OS_NAME1))
-OS_MAJOR_VERSION = $(shell sw_vers -productVersion | cut -d. -f1)
+ifeq ($(OS_NAME),macosx)
+	OS_MAJOR_VERSION = $(shell sw_vers -productVersion | cut -d. -f1)
+else
+	OS_MAJOR_VERSION = $(shell uname -r | cut -d. -f1)
+endif
 ABI_TAG = 0
 ARCH = $(shell uname -m)
 
@@ -42,6 +46,26 @@ FORCE:
 
 upgrade:
 	$(PYTHON) -m pip install --upgrade pip setuptools pybind11 wheel
+
+# audit current Python environment dependencies for known vulnerabilities
+security-audit:
+	$(PYTHON) -m pip install --upgrade pip-audit
+	$(PYTHON) -m pip_audit
+
+# apply a minimum security baseline matching latest pip-audit guidance
+security-upgrade:
+	$(PYTHON) -m pip install --upgrade \
+		"certifi>=2024.7.4" \
+		"cryptography>=46.0.6" \
+		"fonttools>=4.60.2" \
+		"idna>=3.7" \
+		"jinja2>=3.1.6" \
+		"pillow>=12.1.1" \
+		"pygments>=2.20.0" \
+		"requests>=2.33.0" \
+		"setuptools>=78.1.1" \
+		"ujson>=5.12.0" \
+		"urllib3>=2.6.3"
 
 # backend, as a command-line program
 pvsimu: FORCE
